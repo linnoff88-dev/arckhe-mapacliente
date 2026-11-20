@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Cliente | Formação DICA — Consultor de IA para Pequenos Negócios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563', 500: '#6b7280' },
+            primary: '#FACC15'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .topic-explanation.hidden { display: none; }
+    .topic-explanation { display: block; }
+    .dark .border-dark-600 { border-color: #374151; }
+    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
+    html:not(.dark) body { background-color: #f8fafc; }
+    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
+    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
+    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
+    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
+    html:not(.dark) .text-neutral-100 { color: #111827; }
+    html:not(.dark) .text-neutral-300 { color: #4b5563; }
+    html:not(.dark) .text-neutral-400 { color: #6b7280; }
+    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
+    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
+    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
+    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
+    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,.08); }
+    html:not(.dark) .group:hover .group-hover\:text-emerald-400 { color: #059669; }
+    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
+    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,.08); }
+    html:not(.dark) .group:hover .group-hover\:text-blue-400 { color: #2563eb; }
+    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
+    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,.08); }
+    html:not(.dark) .group:hover .group-hover\:text-purple-400 { color: #7c3aed; }
+    html:not(.dark) .hover\:text-amber-400:hover { color: #b45309; }
+    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(180,83,9,.08); }
+    html:not(.dark) .group:hover .group-hover\:text-amber-400 { color: #b45309; }
+    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
+    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,.08); }
+    html:not(.dark) .group:hover .group-hover\:text-teal-400 { color: #0d9488; }
+    html:not(.dark) .hover\:text-rose-400:hover { color: #be123c; }
+    html:not(.dark) .hover\:bg-rose-500\/10:hover { background-color: rgba(190,18,60,.08); }
+    html:not(.dark) .group:hover .group-hover\:text-rose-400 { color: #be123c; }
+    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
+    html:not(.dark) .text-primary { color: #a16207; }
+    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,.08); }
+    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,.25); }
+    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-yellow-400 { color: #a16207; }
+    html:not(.dark) .hover\:text-sky-300:hover { color: #0284c7; }
+    html:not(.dark) .hover\:text-yellow-300:hover { color: #854d0e; }
+    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,.95); }
+  </style>
+</head>
+<body class="bg-dark-900 text-neutral-100 min-h-screen">
+
+  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-14">
+        <div class="flex items-center space-x-4">
+          <a href="index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
+            <span class="text-2xl">🗺️</span>
+            <span class="font-bold text-lg hidden sm:inline">Mapa Cliente</span>
+          </a>
+          <span class="text-neutral-600">|</span>
+          <a href="https://inema.club" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">INEMA.CLUB</a>
+        </div>
+        <div class="flex items-center space-x-1 sm:space-x-2">
+          <a href="curso/trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Mercado</span></a>
+          <a href="curso/trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Venda</span></a>
+          <a href="curso/trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Diagnóstico</span></a>
+          <a href="curso/trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Implementação</span></a>
+          <a href="curso/trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Capacitação</span></a>
+          <a href="curso/trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Escala</span></a>
+          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
+            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="bg-gradient-to-br from-dark-900 via-dark-900 to-dark-800 border-b border-dark-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <span class="inline-flex px-4 py-2 rounded-full bg-primary/10 border border-primary/40 text-primary text-sm font-semibold mb-6">FORMAÇÃO COMPLETA</span>
+      <h1 class="text-4xl sm:text-5xl font-bold mb-6">Mapa Cliente</h1>
+      <p class="text-2xl text-neutral-300 mb-4">Formação DICA — Consultor de IA para Pequenos Negócios</p>
+      <p class="text-neutral-400 max-w-3xl text-lg mb-8">Saia da curiosidade sobre IA e entre no mercado real: <strong class="text-primary">diagnosticar</strong> pequenas empresas, <strong class="text-primary">vender</strong> soluções simples, <strong class="text-primary">implementar</strong> assistentes personalizados e <strong class="text-primary">capacitar</strong> donos e equipes a vender mais, atender melhor e trabalhar com menos burocracia.</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Trilhas</div><div class="font-bold text-lg">6</div></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Módulos</div><div class="font-bold text-lg">28</div></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Método</div><div class="font-bold text-lg">DICA</div></div>
+        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Formato</div><div class="font-bold text-lg">INEMA.CLUB</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+    <section class="mb-16">
+      <div class="max-w-3xl mb-10">
+        <h2 class="text-2xl font-bold mb-4">O que você vai encontrar</h2>
+        <p class="text-neutral-400">Uma jornada completa pelo Método <strong class="text-primary">DICA</strong> — <strong>D</strong>iagnosticar, <strong>I</strong>mplementar, <strong>C</strong>apacitar e <strong>A</strong>companhar — para transformar IA em serviço vendável para pequenas empresas. Do posicionamento mental à venda consultiva, do diagnóstico operacional ao desenho de assistentes, da capacitação do cliente à escala do seu negócio.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <a href="curso/trilha1/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-emerald-500/30 transition-all p-8">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold text-emerald-400 bg-emerald-500/20 border border-emerald-500/30">TRILHA 1</span>
+            <span class="text-neutral-500 text-sm">~2h</span>
+          </div>
+          <h2 class="text-2xl font-bold mb-3 group-hover:text-emerald-400 transition-colors">🧭 Mercado &amp; Mentalidade</h2>
+          <p class="text-neutral-400 mb-6">Por que PME precisa de IA agora, a nova profissão de Consultor de Soluções e a virada mental: problema do cliente > coleção de ferramentas.</p>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">4</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">24</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Essencial</div></div>
+          </div>
+        </a>
+
+        <a href="curso/trilha2/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-blue-500/30 transition-all p-8">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold text-blue-400 bg-blue-500/20 border border-blue-500/30">TRILHA 2</span>
+            <span class="text-neutral-500 text-sm">~3h</span>
+          </div>
+          <h2 class="text-2xl font-bold mb-3 group-hover:text-blue-400 transition-colors">💼 Venda Consultiva de IA</h2>
+          <p class="text-neutral-400 mb-6">Prospecção em PME, abordagem, explicar IA sem assustar, vender o diagnóstico, vencer as 6 objeções clássicas e apresentar ROI simples.</p>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">6</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">36</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div>
+          </div>
+        </a>
+
+        <a href="curso/trilha3/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-purple-500/30 transition-all p-8">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold text-purple-400 bg-purple-500/20 border border-purple-500/30">TRILHA 3</span>
+            <span class="text-neutral-500 text-sm">~3h</span>
+          </div>
+          <h2 class="text-2xl font-bold mb-3 group-hover:text-purple-400 transition-colors">🔍 Diagnóstico DICA — D</h2>
+          <p class="text-neutral-400 mb-6">Roteiro de entrevista com o dono, mapa das 5 áreas (atendimento, vendas, marketing, gestão, financeiro), extração de conhecimento implícito.</p>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">5</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">30</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div>
+          </div>
+        </a>
+
+        <a href="curso/trilha4/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-amber-500/30 transition-all p-8">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold text-amber-400 bg-amber-500/20 border border-amber-500/30">TRILHA 4</span>
+            <span class="text-neutral-500 text-sm">~3h</span>
+          </div>
+          <h2 class="text-2xl font-bold mb-3 group-hover:text-amber-400 transition-colors">🛠️ Implementação DICA — I</h2>
+          <p class="text-neutral-400 mb-6">Playbooks operacionais, aprovação humana por níveis, os 5 pacotes prontos (atendimento, propostas, conteúdo, follow-up, operação) com WhatsApp + Sheets + n8n.</p>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">5</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">30</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div>
+          </div>
+        </a>
+
+        <a href="curso/trilha5/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-teal-500/30 transition-all p-8">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold text-teal-400 bg-teal-500/20 border border-teal-500/30">TRILHA 5</span>
+            <span class="text-neutral-500 text-sm">~2h</span>
+          </div>
+          <h2 class="text-2xl font-bold mb-3 group-hover:text-teal-400 transition-colors">🎓 Capacitação &amp; Sustentação — C+A</h2>
+          <p class="text-neutral-400 mb-6">Treinar o cliente, escolher o responsável interno, rotina de uso, indicadores simples, expansão e venda recorrente.</p>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">4</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">24</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div>
+          </div>
+        </a>
+
+        <a href="curso/trilha6/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-rose-500/30 transition-all p-8">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold text-rose-400 bg-rose-500/20 border border-rose-500/30">TRILHA 6</span>
+            <span class="text-neutral-500 text-sm">~2h</span>
+          </div>
+          <h2 class="text-2xl font-bold mb-3 group-hover:text-rose-400 transition-colors">🚀 Escala do Profissional</h2>
+          <p class="text-neutral-400 mb-6">Padronizar entrega, precificação, portfólio, comunidade, certificação e projeto final com cliente real ou simulado.</p>
+          <div class="grid grid-cols-3 gap-3 text-sm">
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">4</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">24</div></div>
+            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Estratégico</div></div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="bg-dark-800 rounded-2xl border border-dark-600 p-8 mb-16">
+      <h2 class="text-2xl font-bold mb-4">Resultado esperado</h2>
+      <div class="grid md:grid-cols-2 gap-4 text-neutral-300">
+        <div class="bg-dark-700 rounded-xl p-5">Entender por que PME compra resultado, não tecnologia — e por que IA aplicada é uma nova profissão de serviço.</div>
+        <div class="bg-dark-700 rounded-xl p-5">Conduzir um diagnóstico estruturado com o dono e gerar um relatório vendável de 3 a 5 oportunidades.</div>
+        <div class="bg-dark-700 rounded-xl p-5">Implementar o primeiro assistente (atendimento, propostas, follow-up ou conteúdo) com aprovação humana por níveis.</div>
+        <div class="bg-dark-700 rounded-xl p-5">Capacitar a equipe do cliente, acompanhar resultado e transformar o primeiro projeto em recorrência.</div>
+      </div>
+    </section>
+
+    <section class="bg-gradient-to-br from-primary/10 via-dark-800 to-dark-800 border border-primary/40 rounded-2xl p-8">
+      <h2 class="text-2xl font-bold mb-4">O Método <span class="text-primary">DICA</span></h2>
+      <div class="grid md:grid-cols-4 gap-4 text-neutral-300">
+        <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">D</div><div class="font-semibold mb-1">Diagnosticar</div><div class="text-sm text-neutral-400">Mapear dores, fluxos, gargalos e oportunidades.</div></div>
+        <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">I</div><div class="font-semibold mb-1">Implementar</div><div class="text-sm text-neutral-400">Construir o primeiro assistente ou automação simples.</div></div>
+        <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">C</div><div class="font-semibold mb-1">Capacitar</div><div class="text-sm text-neutral-400">Treinar o cliente e envolver alguém da equipe.</div></div>
+        <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">A</div><div class="font-semibold mb-1">Acompanhar</div><div class="text-sm text-neutral-400">Medir uso, ajustar e expandir.</div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-dark-600 py-8 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-neutral-500">
+      Mapa Cliente | Formar profissionais para fazer pequenos negócios prosperarem com IA.
+    </div>
+  
+<!-- inema-backlink:v1 -->
+<p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85"><a href="https://www.inema.club/cursos/110-mapa-do-cliente-formacao-dica/" style="color:inherit;text-decoration:underline">Ficha completa deste curso no INEMA.CLUB</a> · <a href="https://www.inema.club/aprender-inteligencia-artificial/" style="color:inherit;text-decoration:underline">Guia: como aprender inteligência artificial</a></p>
+<!-- /inema-backlink:v1 -->
+</footer>
+
+  <script>
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+    const isDark = () => document.documentElement.classList.contains('dark');
+    const syncIcons = () => {
+      themeToggleDarkIcon.classList.toggle('hidden', !isDark());
+      themeToggleLightIcon.classList.toggle('hidden', isDark());
+    };
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+    if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+    syncIcons();
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark() ? 'dark' : 'light');
+      syncIcons();
+    });
+  </script>
+</body>
+</html>
