@@ -8,9 +8,9 @@
 
 **FormaêÂ§êÂ£o DICA ê¢â¬â Consultor de IA para Pequenos NegêÂ³cios**
 
-Curso publicado no formato [INEMA.CLUB](https://inema.club) que forma profissionais para diagnosticar, vender, implementar, capacitar e acompanhar soluêÂ§êÂµes de IA aplicada em pequenas empresas.
+Curso publicado no formato [ARCKHÉ AI](https://ARCKHÉ AI) que forma profissionais para diagnosticar, vender, implementar, capacitar e acompanhar soluêÂ§êÂµes de IA aplicada em pequenas empresas.
 
-ê°Å¸ÅÂ **Site publicado:** https://inematds.github.io/mapacliente/
+ê°Å¸ÅÂ **Site publicado:** https://linnoff88-dev.github.io/arckhe-/
 
 ## MêÂ©todo DICA
 
@@ -42,13 +42,13 @@ Tese educacional + tese operacional + validaêÂ§êÂ£o de mercado + model
 - Dark/light mode persistido em localStorage
 - Hospedagem: GitHub Pages
 
-<!-- inema-backlink:v1 -->
-## Mais no INEMA.CLUB
+<!-- ARCKHÉ-backlink:v1 -->
+## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://www.inema.club/cursos/110-mapa-do-cliente-formacao-dica/)
-- [Guia: como aprender inteligêÂªncia artificial](https://www.inema.club/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://www.inema.club/cursos/)
-<!-- /inema-backlink:v1 -->
+- [Ficha completa deste curso](https://www.ARCKHÉ AI/cursos/110-mapa-do-cliente-formacao-dica/)
+- [Guia: como aprender inteligêÂªncia artificial](https://www.ARCKHÉ AI/aprender-inteligencia-artificial/)
+- [Todos os cursos](https://www.ARCKHÉ AI/cursos/)
+<!-- /ARCKHÉ-backlink:v1 -->
 
 ---
 
