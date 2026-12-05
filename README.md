@@ -41,7 +41,7 @@ Tese educacional + tese operacional + validação de mercado + modelo de treinam
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ AI
 
-- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-mapacliente/cursos/110-mapa-do-cliente-formacao-dica/)
-- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-mapacliente/aprender-inteligencia-artificial/)
-- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-mapacliente/cursos/)
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-mapacliente/)
+- [Guia: como aprender inteligência artificial](https://linnoff88-dev.github.io/arckhe-mapacliente/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-mapacliente/)
 <!-- /arckhe-backlink:v1 -->

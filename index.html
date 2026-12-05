@@ -1,16 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mapa Cliente | Formaçêo DICA — Consultor de IA para Pequenos Negócios</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Mapa Cliente | Formação DICA — Consultor de IA para Pequenos Negócios</title> <script src="https://cdn.tailwindcss.com"></script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -20,257 +39,7 @@
           }
         }
       }
-    };
-  </script>
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .topic-explanation.hidden { display: none; }
-    .topic-explanation { display: block; }
-    .dark .border-dark-600 { border-color: #374151; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #059669; }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(5,150,105,.08); }
-    html:not(.dark) .group:hover .group-hover\:text-emerald-400 { color: #059669; }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #2563eb; }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(37,99,235,.08); }
-    html:not(.dark) .group:hover .group-hover\:text-blue-400 { color: #2563eb; }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #7c3aed; }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(124,58,237,.08); }
-    html:not(.dark) .group:hover .group-hover\:text-purple-400 { color: #7c3aed; }
-    html:not(.dark) .hover\:text-amber-400:hover { color: #b45309; }
-    html:not(.dark) .hover\:bg-amber-500\/10:hover { background-color: rgba(180,83,9,.08); }
-    html:not(.dark) .group:hover .group-hover\:text-amber-400 { color: #b45309; }
-    html:not(.dark) .hover\:text-teal-400:hover { color: #0d9488; }
-    html:not(.dark) .hover\:bg-teal-500\/10:hover { background-color: rgba(13,148,136,.08); }
-    html:not(.dark) .group:hover .group-hover\:text-teal-400 { color: #0d9488; }
-    html:not(.dark) .hover\:text-rose-400:hover { color: #be123c; }
-    html:not(.dark) .hover\:bg-rose-500\/10:hover { background-color: rgba(190,18,60,.08); }
-    html:not(.dark) .group:hover .group-hover\:text-rose-400 { color: #be123c; }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,.95); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🗺️</span>
-            <span class="font-bold text-lg hidden sm:inline">Mapa Cliente</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="curso/trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Mercado</span></a>
-          <a href="curso/trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Venda</span></a>
-          <a href="curso/trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Diagnóstico</span></a>
-          <a href="curso/trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Implementaçêo</span></a>
-          <a href="curso/trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Capacitaçêo</span></a>
-          <a href="curso/trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Escala</span></a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <header class="bg-gradient-to-br from-dark-900 via-dark-900 to-dark-800 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <span class="inline-flex px-4 py-2 rounded-full bg-primary/10 border border-primary/40 text-primary text-sm font-semibold mb-6">FORMAÇêO COMPLETA</span>
-      <h1 class="text-4xl sm:text-5xl font-bold mb-6">Mapa Cliente</h1>
-      <p class="text-2xl text-neutral-300 mb-4">Formaçêo DICA — Consultor de IA para Pequenos Negócios</p>
-      <p class="text-neutral-400 max-w-3xl text-lg mb-8">Saia da curiosidade sobre IA e entre no mercado real: <strong class="text-primary">diagnosticar</strong> pequenas empresas, <strong class="text-primary">vender</strong> soluções simples, <strong class="text-primary">implementar</strong> assistentes personalizados e <strong class="text-primary">capacitar</strong> donos e equipes a vender mais, atender melhor e trabalhar com menos burocracia.</p>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Trilhas</div><div class="font-bold text-lg">6</div></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Módulos</div><div class="font-bold text-lg">28</div></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Método</div><div class="font-bold text-lg">DICA</div></div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Formato</div><div class="font-bold text-lg">ARCKHÉ AI</div></div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-
-    <section class="mb-16">
-      <div class="max-w-3xl mb-10">
-        <h2 class="text-2xl font-bold mb-4">O que você vai encontrar</h2>
-        <p class="text-neutral-400">Uma jornada completa pelo Método <strong class="text-primary">DICA</strong> — <strong>D</strong>iagnosticar, <strong>I</strong>mplementar, <strong>C</strong>apacitar e <strong>A</strong>companhar — para transformar IA em serviço vendável para pequenas empresas. Do posicionamento mental à venda consultiva, do diagnóstico operacional ao desenho de assistentes, da capacitaçêo do cliente à escala do seu negócio.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-
-        <a href="curso/trilha1/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-emerald-500/30 transition-all p-8">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold text-emerald-400 bg-emerald-500/20 border border-emerald-500/30">TRILHA 1</span>
-            <span class="text-neutral-500 text-sm">~2h</span>
-          </div>
-          <h2 class="text-2xl font-bold mb-3 group-hover:text-emerald-400 transition-colors">🧭 Mercado &amp; Mentalidade</h2>
-          <p class="text-neutral-400 mb-6">Por que PME precisa de IA agora, a nova profissêo de Consultor de Soluções e a virada mental: problema do cliente > coleçêo de ferramentas.</p>
-          <div class="grid grid-cols-3 gap-3 text-sm">
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">4</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">24</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Essencial</div></div>
-          </div>
-        </a>
-
-        <a href="curso/trilha2/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-blue-500/30 transition-all p-8">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold text-blue-400 bg-blue-500/20 border border-blue-500/30">TRILHA 2</span>
-            <span class="text-neutral-500 text-sm">~3h</span>
-          </div>
-          <h2 class="text-2xl font-bold mb-3 group-hover:text-blue-400 transition-colors">💼 Venda Consultiva de IA</h2>
-          <p class="text-neutral-400 mb-6">Prospecçêo em PME, abordagem, explicar IA sem assustar, vender o diagnóstico, vencer as 6 objeções clássicas e apresentar ROI simples.</p>
-          <div class="grid grid-cols-3 gap-3 text-sm">
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">6</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">36</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div>
-          </div>
-        </a>
-
-        <a href="curso/trilha3/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-purple-500/30 transition-all p-8">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold text-purple-400 bg-purple-500/20 border border-purple-500/30">TRILHA 3</span>
-            <span class="text-neutral-500 text-sm">~3h</span>
-          </div>
-          <h2 class="text-2xl font-bold mb-3 group-hover:text-purple-400 transition-colors">🔍 Diagnóstico DICA — D</h2>
-          <p class="text-neutral-400 mb-6">Roteiro de entrevista com o dono, mapa das 5 áreas (atendimento, vendas, marketing, gestêo, financeiro), extraçêo de conhecimento implícito.</p>
-          <div class="grid grid-cols-3 gap-3 text-sm">
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">5</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">30</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div>
-          </div>
-        </a>
-
-        <a href="curso/trilha4/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-amber-500/30 transition-all p-8">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold text-amber-400 bg-amber-500/20 border border-amber-500/30">TRILHA 4</span>
-            <span class="text-neutral-500 text-sm">~3h</span>
-          </div>
-          <h2 class="text-2xl font-bold mb-3 group-hover:text-amber-400 transition-colors">🛠️ Implementaçêo DICA — I</h2>
-          <p class="text-neutral-400 mb-6">Playbooks operacionais, aprovaçêo humana por níveis, os 5 pacotes prontos (atendimento, propostas, conteúdo, follow-up, operaçêo) com WhatsApp + Sheets + n8n.</p>
-          <div class="grid grid-cols-3 gap-3 text-sm">
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">5</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">30</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div>
-          </div>
-        </a>
-
-        <a href="curso/trilha5/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-teal-500/30 transition-all p-8">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold text-teal-400 bg-teal-500/20 border border-teal-500/30">TRILHA 5</span>
-            <span class="text-neutral-500 text-sm">~2h</span>
-          </div>
-          <h2 class="text-2xl font-bold mb-3 group-hover:text-teal-400 transition-colors">🎓 Capacitaçêo &amp; Sustentaçêo — C+A</h2>
-          <p class="text-neutral-400 mb-6">Treinar o cliente, escolher o responsável interno, rotina de uso, indicadores simples, expansêo e venda recorrente.</p>
-          <div class="grid grid-cols-3 gap-3 text-sm">
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">4</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">24</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div>
-          </div>
-        </a>
-
-        <a href="curso/trilha6/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-rose-500/30 transition-all p-8">
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-full text-xs font-semibold text-rose-400 bg-rose-500/20 border border-rose-500/30">TRILHA 6</span>
-            <span class="text-neutral-500 text-sm">~2h</span>
-          </div>
-          <h2 class="text-2xl font-bold mb-3 group-hover:text-rose-400 transition-colors">🚀 Escala do Profissional</h2>
-          <p class="text-neutral-400 mb-6">Padronizar entrega, precificaçêo, portfólio, comunidade, certificaçêo e projeto final com cliente real ou simulado.</p>
-          <div class="grid grid-cols-3 gap-3 text-sm">
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">4</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">24</div></div>
-            <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Estratégico</div></div>
-          </div>
-        </a>
-
-      </div>
-    </section>
-
-    <section class="bg-dark-800 rounded-2xl border border-dark-600 p-8 mb-16">
-      <h2 class="text-2xl font-bold mb-4">Resultado esperado</h2>
-      <div class="grid md:grid-cols-2 gap-4 text-neutral-300">
-        <div class="bg-dark-700 rounded-xl p-5">Entender por que PME compra resultado, nêo tecnologia — e por que IA aplicada é uma nova profissêo de serviço.</div>
-        <div class="bg-dark-700 rounded-xl p-5">Conduzir um diagnóstico estruturado com o dono e gerar um relatório vendável de 3 a 5 oportunidades.</div>
-        <div class="bg-dark-700 rounded-xl p-5">Implementar o primeiro assistente (atendimento, propostas, follow-up ou conteúdo) com aprovaçêo humana por níveis.</div>
-        <div class="bg-dark-700 rounded-xl p-5">Capacitar a equipe do cliente, acompanhar resultado e transformar o primeiro projeto em recorrência.</div>
-      </div>
-    </section>
-
-    <section class="bg-gradient-to-br from-primary/10 via-dark-800 to-dark-800 border border-primary/40 rounded-2xl p-8">
-      <h2 class="text-2xl font-bold mb-4">O Método <span class="text-primary">DICA</span></h2>
-      <div class="grid md:grid-cols-4 gap-4 text-neutral-300">
-        <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">D</div><div class="font-semibold mb-1">Diagnosticar</div><div class="text-sm text-neutral-400">Mapear dores, fluxos, gargalos e oportunidades.</div></div>
-        <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">I</div><div class="font-semibold mb-1">Implementar</div><div class="text-sm text-neutral-400">Construir o primeiro assistente ou automaçêo simples.</div></div>
-        <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">C</div><div class="font-semibold mb-1">Capacitar</div><div class="text-sm text-neutral-400">Treinar o cliente e envolver alguém da equipe.</div></div>
-        <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">A</div><div class="font-semibold mb-1">Acompanhar</div><div class="text-sm text-neutral-400">Medir uso, ajustar e expandir.</div></div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-dark-600 py-8 mt-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-neutral-500">
-      Mapa Cliente | Formar profissionais para fazer pequenos negócios prosperarem com IA.
-    </div>
-  
-<!-- ARCKHÉ-backlink:v1 -->
-<p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85"><a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Ficha completa deste curso no ARCKHÉ AI</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Guia: como aprender inteligência artificial</a></p>
-<!-- /ARCKHÉ-backlink:v1 -->
-</footer>
-
-  <script>
-    const themeToggleBtn = document.getElementById('theme-toggle');
+    }; </script> <style>body{font-family:Inter,sans-serif}.topic-explanation.hidden{display:none}.topic-explanation{display:block}.dark .border-dark-600{border-color:#374151}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#374151}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .hover\:text-emerald-400:hover{color:#059669}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(5,150,105,.08)}html:not(.dark) .group:hover .group-hover\:text-emerald-400{color:#059669}html:not(.dark) .hover\:text-blue-400:hover{color:#2563eb}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(37,99,235,.08)}html:not(.dark) .group:hover .group-hover\:text-blue-400{color:#2563eb}html:not(.dark) .hover\:text-purple-400:hover{color:#7c3aed}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(124,58,237,.08)}html:not(.dark) .group:hover .group-hover\:text-purple-400{color:#7c3aed}html:not(.dark) .hover\:text-amber-400:hover{color:#b45309}html:not(.dark) .hover\:bg-amber-500\/10:hover{background-color:rgba(180,83,9,.08)}html:not(.dark) .group:hover .group-hover\:text-amber-400{color:#b45309}html:not(.dark) .hover\:text-teal-400:hover{color:#0d9488}html:not(.dark) .hover\:bg-teal-500\/10:hover{background-color:rgba(13,148,136,.08)}html:not(.dark) .group:hover .group-hover\:text-teal-400{color:#0d9488}html:not(.dark) .hover\:text-rose-400:hover{color:#be123c}html:not(.dark) .hover\:bg-rose-500\/10:hover{background-color:rgba(190,18,60,.08)}html:not(.dark) .group:hover .group-hover\:text-rose-400{color:#be123c}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🗺️</span> <span class="font-bold text-lg hidden sm:inline">Mapa Cliente</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="curso/trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"><span class="sm:hidden">T1</span><span class="hidden sm:inline">Mercado</span></a> <a href="curso/trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"><span class="sm:hidden">T2</span><span class="hidden sm:inline">Venda</span></a> <a href="curso/trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"><span class="sm:hidden">T3</span><span class="hidden sm:inline">Diagnóstico</span></a> <a href="curso/trilha4/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-colors"><span class="sm:hidden">T4</span><span class="hidden sm:inline">Implementação</span></a> <a href="curso/trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"><span class="sm:hidden">T5</span><span class="hidden sm:inline">Capacitação</span></a> <a href="curso/trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"><span class="sm:hidden">T6</span><span class="hidden sm:inline">Escala</span></a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <header class="bg-gradient-to-br from-dark-900 via-dark-900 to-dark-800 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20"> <span class="inline-flex px-4 py-2 rounded-full bg-primary/10 border border-primary/40 text-primary text-sm font-semibold mb-6">FORMAÇão COMPLETA</span> <h1 class="text-4xl sm:text-5xl font-bold mb-6">Mapa Cliente</h1> <p class="text-2xl text-neutral-300 mb-4">Formação DICA — Consultor de IA para Pequenos Negócios</p> <p class="text-neutral-400 max-w-3xl text-lg mb-8">Saia da curiosidade sobre IA e entre no mercado real: <strong class="text-primary">diagnosticar</strong> pequenas empresas, <strong class="text-primary">vender</strong> soluções simples, <strong class="text-primary">implementar</strong> assistentes personalizados e <strong class="text-primary">capacitar</strong> donos e equipes a vender mais, atender melhor e trabalhar com menos burocracia.</p> <div class="grid grid-cols-2 md:grid-cols-4 gap-4"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Trilhas</div><div class="font-bold text-lg">6</div></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Módulos</div><div class="font-bold text-lg">28</div></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Método</div><div class="font-bold text-lg">DICA</div></div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-4"><div class="text-neutral-500 text-sm">Formato</div><div class="font-bold text-lg">Arckhé</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16"> <section class="mb-16"> <div class="max-w-3xl mb-10"> <h2 class="text-2xl font-bold mb-4">O que você vai encontrar</h2> <p class="text-neutral-400">Uma jornada completa pelo Método <strong class="text-primary">DICA</strong> — <strong>D</strong>iagnosticar, <strong>I</strong>mplementar, <strong>C</strong>apacitar e <strong>A</strong>companhar — para transformar IA em serviço vendável para pequenas empresas. Do posicionamento mental à venda consultiva, do diagnóstico operacional ao desenho de assistentes, da capacitação do cliente à escala do seu negócio.</p> </div> <div class="grid md:grid-cols-3 gap-6"> <a href="curso/trilha1/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-emerald-500/30 transition-all p-8"> <div class="flex items-center justify-between mb-4"> <span class="px-3 py-1 rounded-full text-xs font-semibold text-emerald-400 bg-emerald-500/20 border border-emerald-500/30">TRILHA 1</span> <span class="text-neutral-500 text-sm">~2h</span> </div> <h2 class="text-2xl font-bold mb-3 group-hover:text-emerald-400 transition-colors">🧭 Mercado &amp; Mentalidade</h2> <p class="text-neutral-400 mb-6">Por que PME precisa de IA agora, a nova profissão de Consultor de Soluções e a virada mental: problema do cliente > coleção de ferramentas.</p> <div class="grid grid-cols-3 gap-3 text-sm"> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">4</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">24</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Essencial</div></div> </div> </a> <a href="curso/trilha2/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-blue-500/30 transition-all p-8"> <div class="flex items-center justify-between mb-4"> <span class="px-3 py-1 rounded-full text-xs font-semibold text-blue-400 bg-blue-500/20 border border-blue-500/30">TRILHA 2</span> <span class="text-neutral-500 text-sm">~3h</span> </div> <h2 class="text-2xl font-bold mb-3 group-hover:text-blue-400 transition-colors">💼 Venda Consultiva de IA</h2> <p class="text-neutral-400 mb-6">Prospecção em PME, abordagem, explicar IA sem assustar, vender o diagnóstico, vencer as 6 objeções clássicas e apresentar ROI simples.</p> <div class="grid grid-cols-3 gap-3 text-sm"> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">6</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">36</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div> </div> </a> <a href="curso/trilha3/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-purple-500/30 transition-all p-8"> <div class="flex items-center justify-between mb-4"> <span class="px-3 py-1 rounded-full text-xs font-semibold text-purple-400 bg-purple-500/20 border border-purple-500/30">TRILHA 3</span> <span class="text-neutral-500 text-sm">~3h</span> </div> <h2 class="text-2xl font-bold mb-3 group-hover:text-purple-400 transition-colors">🔍 Diagnóstico DICA — D</h2> <p class="text-neutral-400 mb-6">Roteiro de entrevista com o dono, mapa das 5 áreas (atendimento, vendas, marketing, gestão, financeiro), extração de conhecimento implícito.</p> <div class="grid grid-cols-3 gap-3 text-sm"> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">5</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">30</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div> </div> </a> <a href="curso/trilha4/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-amber-500/30 transition-all p-8"> <div class="flex items-center justify-between mb-4"> <span class="px-3 py-1 rounded-full text-xs font-semibold text-amber-400 bg-amber-500/20 border border-amber-500/30">TRILHA 4</span> <span class="text-neutral-500 text-sm">~3h</span> </div> <h2 class="text-2xl font-bold mb-3 group-hover:text-amber-400 transition-colors">🛠️ Implementação DICA — I</h2> <p class="text-neutral-400 mb-6">Playbooks operacionais, aprovação humana por níveis, os 5 pacotes prontos (atendimento, propostas, conteúdo, follow-up, operação) com WhatsApp + Sheets + n8n.</p> <div class="grid grid-cols-3 gap-3 text-sm"> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">5</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">30</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div> </div> </a> <a href="curso/trilha5/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-teal-500/30 transition-all p-8"> <div class="flex items-center justify-between mb-4"> <span class="px-3 py-1 rounded-full text-xs font-semibold text-teal-400 bg-teal-500/20 border border-teal-500/30">TRILHA 5</span> <span class="text-neutral-500 text-sm">~2h</span> </div> <h2 class="text-2xl font-bold mb-3 group-hover:text-teal-400 transition-colors">🎓 Capacitação &amp; Sustentação — C+A</h2> <p class="text-neutral-400 mb-6">Treinar o cliente, escolher o responsável interno, rotina de uso, indicadores simples, expansão e venda recorrente.</p> <div class="grid grid-cols-3 gap-3 text-sm"> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">4</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">24</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Aplicado</div></div> </div> </a> <a href="curso/trilha6/index.html" class="group block bg-dark-800 rounded-2xl border border-dark-600 hover:border-rose-500/30 transition-all p-8"> <div class="flex items-center justify-between mb-4"> <span class="px-3 py-1 rounded-full text-xs font-semibold text-rose-400 bg-rose-500/20 border border-rose-500/30">TRILHA 6</span> <span class="text-neutral-500 text-sm">~2h</span> </div> <h2 class="text-2xl font-bold mb-3 group-hover:text-rose-400 transition-colors">🚀 Escala do Profissional</h2> <p class="text-neutral-400 mb-6">Padronizar entrega, precificação, portfólio, comunidade, certificação e projeto final com cliente real ou simulado.</p> <div class="grid grid-cols-3 gap-3 text-sm"> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Módulos</div><div class="font-bold text-lg">4</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Tópicos</div><div class="font-bold text-lg">24</div></div> <div class="bg-dark-700 rounded-xl p-4"><div class="text-neutral-500">Nível</div><div class="font-bold text-lg">Estratégico</div></div> </div> </a> </div> </section> <section class="bg-dark-800 rounded-2xl border border-dark-600 p-8 mb-16"> <h2 class="text-2xl font-bold mb-4">Resultado esperado</h2> <div class="grid md:grid-cols-2 gap-4 text-neutral-300"> <div class="bg-dark-700 rounded-xl p-5">Entender por que PME compra resultado, não tecnologia — e por que IA aplicada é uma nova profissão de serviço.</div> <div class="bg-dark-700 rounded-xl p-5">Conduzir um diagnóstico estruturado com o dono e gerar um relatório vendável de 3 a 5 oportunidades.</div> <div class="bg-dark-700 rounded-xl p-5">Implementar o primeiro assistente (atendimento, propostas, follow-up ou conteúdo) com aprovação humana por níveis.</div> <div class="bg-dark-700 rounded-xl p-5">Capacitar a equipe do cliente, acompanhar resultado e transformar o primeiro projeto em recorrência.</div> </div> </section> <section class="bg-gradient-to-br from-primary/10 via-dark-800 to-dark-800 border border-primary/40 rounded-2xl p-8"> <h2 class="text-2xl font-bold mb-4">O Método <span class="text-primary">DICA</span></h2> <div class="grid md:grid-cols-4 gap-4 text-neutral-300"> <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">D</div><div class="font-semibold mb-1">Diagnosticar</div><div class="text-sm text-neutral-400">Mapear dores, fluxos, gargalos e oportunidades.</div></div> <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">I</div><div class="font-semibold mb-1">Implementar</div><div class="text-sm text-neutral-400">Construir o primeiro assistente ou automação simples.</div></div> <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">C</div><div class="font-semibold mb-1">Capacitar</div><div class="text-sm text-neutral-400">Treinar o cliente e envolver alguém da equipe.</div></div> <div class="bg-dark-800 rounded-xl p-5 border border-dark-600"><div class="text-primary font-bold text-lg mb-1">A</div><div class="font-semibold mb-1">Acompanhar</div><div class="text-sm text-neutral-400">Medir uso, ajustar e expandir.</div></div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-10"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-neutral-500"> Mapa Cliente | Formar profissionais para fazer pequenos negócios prosperarem com IA. </div> <p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85"><a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Ficha completa deste curso no Arckhé</a> · <a href="https://linnoff88-dev.github.io/arckhe-ai/" style="color:inherit;text-decoration:underline">Guia: como aprender inteligência artificial</a></p> </footer> <script> const themeToggleBtn = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const isDark = () => document.documentElement.classList.contains('dark');
@@ -286,7 +55,45 @@
       document.documentElement.classList.toggle('dark');
       localStorage.setItem('theme', isDark() ? 'dark' : 'light');
       syncIcons();
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
