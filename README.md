@@ -4,7 +4,7 @@
 
 **Formação DICA — Consultor de IA para Pequenos Negócios**
 
-Curso publicado no formato [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-mapacliente) que forma profissionais para diagnosticar, vender, implementar, capacitar e acompanhar soluções de IA aplicada em pequenas empresas.
+Curso publicado no formato [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-mapacliente/) que forma profissionais para diagnosticar, vender, implementar, capacitar e acompanhar soluções de IA aplicada em pequenas empresas.
 
 🌐 **Site publicado:** https://linnoff88-dev.github.io/arckhe-mapacliente/
 
